@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f6f7f2" />
+    <title>ProjectBTC</title>
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">ProjectBTC</p>
+          <h1>자동매매</h1>
+        </div>
+        <div class="top-actions">
+          <button id="refreshAllBtn" class="icon-button" type="button" aria-label="전체 새로고침" title="전체 새로고침">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 12a8 8 0 1 1-2.34-5.66" />
+              <path d="M20 4v6h-6" />
+            </svg>
+          </button>
+          <div id="modeBadge" class="badge">확인 중</div>
+        </div>
+      </header>
+
+      <section class="status-grid">
+        <article class="panel primary">
+          <span class="label">봇 상태</span>
+          <strong id="botState">-</strong>
+        </article>
+        <article class="panel">
+          <span class="label">평가 손익</span>
+          <strong id="pnl">-</strong>
+        </article>
+        <article class="panel">
+          <span class="label">투입금</span>
+          <strong id="invested">-</strong>
+        </article>
+        <article class="panel">
+          <span class="label">다음 실행</span>
+          <strong id="nextRun">-</strong>
+        </article>
+      </section>
+
+      <section class="controls">
+        <button id="startBtn" class="button success">시작</button>
+        <button id="stopBtn" class="button danger">정지</button>
+        <button id="runBtn" class="button">수동 실행</button>
+        <button id="telegramBtn" class="button ghost">Telegram</button>
+      </section>
+
+      <section class="section">
+        <div class="section-title">
+          <h2>마켓</h2>
+          <span id="tradeTime" class="muted"></span>
+        </div>
+        <div id="markets" class="market-list"></div>
+      </section>
+
+      <section class="section">
+        <div class="section-title">
+          <h2>최근 판단</h2>
+          <button id="refreshBtn" class="link-button">최근 새로고침</button>
+        </div>
+        <div id="decisions" class="timeline"></div>
+      </section>
+
+      <section class="section">
+        <div class="section-title">
+          <h2>최근 주문</h2>
+          <a class="link-button" href="/api/export" target="_blank" rel="noreferrer">Export</a>
+        </div>
+        <div id="orders" class="timeline"></div>
+      </section>
+
+      <section class="section">
+        <div class="section-title">
+          <h2>전체 이력</h2>
+          <button id="loadHistoryBtn" class="link-button">불러오기</button>
+        </div>
+        <div class="tabs" role="tablist" aria-label="history tabs">
+          <button class="tab active" data-history-tab="orders">주문</button>
+          <button class="tab" data-history-tab="decisions">판단</button>
+          <button class="tab" data-history-tab="events">이벤트</button>
+          <button class="tab" data-history-tab="equity">손익</button>
+        </div>
+        <div id="history" class="history-list"></div>
+      </section>
+    </main>
+
+    <script src="/static/app.js" type="module"></script>
+  </body>
+</html>
