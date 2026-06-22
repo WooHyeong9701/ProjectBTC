@@ -47,7 +47,7 @@ START_ENABLED=false
 
 ## 추천 초기 운용
 
-- 시작금: 30,000원
+- 시작금: 100,000원
 - 주문 단위: 5,000원
 - 코인: BTC, ETH, XRP, SOL, DOGE, SUI, NEAR, XLM, ONDO, LINK, ADA, AVAX
 - 기준 봉: 10분봉
